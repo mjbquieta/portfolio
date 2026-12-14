@@ -1,167 +1,203 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { useScrollReveal } from "../../composables/useScrollReveal";
-import SkillsRadar from "../common/SkillsRadar.vue";
+
+interface StackItem {
+  name: string;
+  icon: string;
+  tier: "Core" | "Production" | "Working";
+  category: string;
+  categoryLabel: string;
+}
 
 const { isVisible, setTarget } = useScrollReveal();
 
 const activeCategory = ref<string>("all");
 
 const categories = [
-  { id: "all", label: "All Skills" },
+  { id: "all", label: "All" },
   { id: "frontend", label: "Frontend" },
   { id: "mobile", label: "Mobile" },
   { id: "backend", label: "Backend" },
   { id: "cloud", label: "Cloud" },
   { id: "devops", label: "DevOps" },
   { id: "database", label: "Database" },
-  { id: "ai", label: "AI/ML" },
+  { id: "ai", label: "AI / ML" },
 ];
 
-// Core skills for radar chart (10-12 works best visually)
-// Level is now 0-100 for more precise representation
-const radarSkills = [
-  { name: "TypeScript", icon: "devicon-typescript-plain", level: 95 },
-  { name: "Vue.js", icon: "devicon-vuejs-plain", level: 80 },
-  { name: "React", icon: "devicon-react-original", level: 80 },
-  { name: "Node.js", icon: "devicon-nodejs-plain", level: 90 },
-  { name: "NestJS", icon: "devicon-nestjs-original", level: 90 },
-  { name: "AWS", icon: "devicon-amazonwebservices-plain-wordmark", level: 90 },
-  { name: "Docker", icon: "devicon-docker-plain", level: 85 },
-  { name: "Kubernetes", icon: "devicon-kubernetes-plain", level: 60 },
-  { name: "PostgreSQL", icon: "devicon-postgresql-plain", level: 85 },
-  { name: "Tailwind", icon: "devicon-tailwindcss-original", level: 85 },
-];
-
-// All skills with 0-100 levels
-const skills = [
+const skills: StackItem[] = [
   {
-    name: "JS/TS",
+    name: "TypeScript / JS",
     icon: "devicon-typescript-plain",
-    level: 95,
+    tier: "Core",
     category: "frontend",
+    categoryLabel: "Frontend",
   },
   {
-    name: "Vue.js/Nuxt.js",
+    name: "Vue.js / Nuxt",
     icon: "devicon-vuejs-plain",
-    level: 95,
+    tier: "Core",
     category: "frontend",
+    categoryLabel: "Frontend",
   },
   {
-    name: "Next.js/React",
+    name: "React / Next.js",
     icon: "devicon-react-original",
-    level: 80,
+    tier: "Production",
     category: "frontend",
+    categoryLabel: "Frontend",
   },
   {
     name: "Tailwind CSS",
     icon: "devicon-tailwindcss-original",
-    level: 95,
+    tier: "Core",
     category: "frontend",
+    categoryLabel: "Frontend",
   },
   {
     name: "React Native",
     icon: "devicon-react-original",
-    level: 80,
+    tier: "Production",
     category: "mobile",
+    categoryLabel: "Mobile",
   },
   {
     name: "NativeWind",
     icon: "devicon-tailwindcss-original",
-    level: 85,
+    tier: "Production",
     category: "mobile",
+    categoryLabel: "Mobile",
   },
   {
     name: "NestJS",
     icon: "devicon-nestjs-original",
-    level: 90,
+    tier: "Core",
     category: "backend",
-  },
-  {
-    name: "Java/Scala",
-    icon: "devicon-java-plain",
-    level: 75,
-    category: "backend",
+    categoryLabel: "Backend",
   },
   {
     name: "Node.js",
     icon: "devicon-nodejs-plain",
-    level: 90,
+    tier: "Core",
     category: "backend",
+    categoryLabel: "Backend",
+  },
+  {
+    name: "Java / Scala",
+    icon: "devicon-java-plain",
+    tier: "Production",
+    category: "backend",
+    categoryLabel: "Backend",
   },
   {
     name: "AWS",
     icon: "devicon-amazonwebservices-plain-wordmark",
-    level: 85,
+    tier: "Core",
     category: "cloud",
+    categoryLabel: "Cloud",
   },
   {
     name: "Google Cloud",
     icon: "devicon-googlecloud-plain",
-    level: 75,
+    tier: "Production",
     category: "cloud",
+    categoryLabel: "Cloud",
   },
   {
     name: "Docker",
     icon: "devicon-docker-plain",
-    level: 90,
+    tier: "Core",
     category: "devops",
+    categoryLabel: "DevOps",
   },
   {
     name: "Kubernetes",
     icon: "devicon-kubernetes-plain",
-    level: 70,
+    tier: "Working",
     category: "devops",
+    categoryLabel: "DevOps",
   },
   {
     name: "CI/CD Pipelines",
     icon: "devicon-githubactions-plain",
-    level: 90,
+    tier: "Core",
     category: "devops",
+    categoryLabel: "DevOps",
   },
   {
     name: "Linux",
     icon: "devicon-linux-plain",
-    level: 90,
+    tier: "Core",
     category: "devops",
+    categoryLabel: "DevOps",
   },
   {
     name: "PostgreSQL",
     icon: "devicon-postgresql-plain",
-    level: 90,
+    tier: "Core",
     category: "database",
+    categoryLabel: "Database",
   },
   {
     name: "MongoDB",
     icon: "devicon-mongodb-plain",
-    level: 80,
+    tier: "Production",
     category: "database",
+    categoryLabel: "Database",
   },
   {
     name: "Supabase",
     icon: "devicon-supabase-plain",
-    level: 80,
+    tier: "Production",
     category: "database",
+    categoryLabel: "Database",
   },
   {
     name: "LLM Integration",
     icon: "devicon-tensorflow-original",
-    level: 75,
+    tier: "Production",
     category: "ai",
+    categoryLabel: "AI / ML",
   },
   {
     name: "Pinecone DB",
     icon: "devicon-pytorch-original",
-    level: 75,
+    tier: "Production",
     category: "ai",
+    categoryLabel: "AI / ML",
   },
   {
     name: "Prompt Engineering",
     icon: "devicon-jupyter-plain",
-    level: 80,
+    tier: "Production",
     category: "ai",
+    categoryLabel: "AI / ML",
   },
 ];
+
+const practiceAreas = [
+  {
+    title: "Web & Mobile",
+    summary: "Vue, Nuxt, React, Next.js, and React Native apps with accessible UI architecture.",
+  },
+  {
+    title: "APIs & Data",
+    summary: "NestJS, Node.js, Java/Scala services backed by PostgreSQL, MongoDB, and Supabase.",
+  },
+  {
+    title: "Cloud & DevSecOps",
+    summary: "AWS & GCP deployments, Docker, Kubernetes, Linux administration, and automated CI/CD.",
+  },
+  {
+    title: "Applied AI / RAG",
+    summary: "HIPAA-aware LLM orchestration, Pinecone vector search, and structured prompt pipelines.",
+  },
+];
+
+const getCategoryCount = (id: string) => {
+  if (id === "all") return skills.length;
+  return skills.filter((s) => s.category === id).length;
+};
 
 const filteredSkills = computed(() => {
   if (activeCategory.value === "all") return skills;
@@ -175,102 +211,93 @@ const filteredSkills = computed(() => {
     class="skills-section"
     :ref="(el) => setTarget(el as HTMLElement)"
   >
-    <div class="skills-container" :class="{ visible: isVisible }">
+    <div class="container skills-container" :class="{ visible: isVisible }">
       <!-- Section Header -->
-      <div class="section-header">
-        <span class="section-label">What I Work With</span>
-        <h2 class="section-title">Skills & Technologies</h2>
-        <p class="section-description">
-          11+ years of experience with a diverse tech stack, from frontend
-          frameworks to cloud infrastructure.
-        </p>
+      <header class="editorial-header">
+        <div class="editorial-index">
+          <span class="editorial-index-num">03</span>
+          <span>Technical Stack</span>
+        </div>
+        <div>
+          <h2 class="editorial-heading">
+            Tools &amp; platforms used in <em>production</em>
+          </h2>
+          <p class="editorial-lead">
+            Chosen for longevity, type safety, and operational clarity across
+            frontend, mobile, backend, cloud, and applied AI workflows.
+          </p>
+        </div>
+      </header>
+
+      <!-- Practice Areas Summary -->
+      <div class="practice-grid">
+        <div
+          v-for="area in practiceAreas"
+          :key="area.title"
+          class="practice-cell"
+        >
+          <h3 class="practice-title">{{ area.title }}</h3>
+          <p class="practice-summary">{{ area.summary }}</p>
+        </div>
       </div>
 
-      <!-- Radar Chart -->
-      <div class="radar-section">
-        <SkillsRadar :skills="radarSkills" title="Core Technologies" />
-      </div>
-
-      <!-- Section Separator -->
-      <div class="section-separator">
-        <span class="separator-line"></span>
-        <span class="separator-text">All Skills</span>
-        <span class="separator-line"></span>
-      </div>
-
-      <!-- Category Filter -->
-      <div class="category-filter">
+      <!-- Category Filter Tabs -->
+      <div class="filter-bar" role="group" aria-label="Filter technologies by category">
         <button
           v-for="cat in categories"
           :key="cat.id"
+          type="button"
           class="filter-btn"
           :class="{ active: activeCategory === cat.id }"
+          :aria-pressed="activeCategory === cat.id"
           @click="activeCategory = cat.id"
         >
-          {{ cat.label }}
+          <span>{{ cat.label }}</span>
+          <span class="filter-count">{{ getCategoryCount(cat.id) }}</span>
         </button>
       </div>
 
-      <!-- Skills Grid -->
-      <div class="skills-grid">
-        <TransitionGroup name="skill">
-          <div
-            v-for="(skill, index) in filteredSkills"
-            :key="skill.name"
-            class="skill-card"
-            :style="{ '--delay': `${index * 0.03}s` }"
-          >
-            <div class="skill-icon-wrapper">
+      <!-- Architectural Hairline Matrix -->
+      <div class="stack-matrix">
+        <div
+          v-for="skill in filteredSkills"
+          :key="skill.name"
+          class="stack-cell"
+        >
+          <div class="stack-cell-top">
+            <span class="stack-icon" aria-hidden="true">
               <i :class="skill.icon"></i>
-            </div>
-            <span class="skill-name">{{ skill.name }}</span>
-            <div class="skill-level-bar">
-              <div
-                class="skill-level-fill"
-                :style="{ width: `${skill.level}%` }"
-              ></div>
-            </div>
+            </span>
+            <span
+              class="tier-badge"
+              :class="`tier-badge--${skill.tier.toLowerCase()}`"
+            >
+              {{ skill.tier }}
+            </span>
           </div>
-        </TransitionGroup>
-      </div>
 
-      <!-- Experience highlights -->
-      <!-- <div class="experience-highlights">
-        <div class="highlight-card">
-          <span class="highlight-number">11+</span>
-          <span class="highlight-label">Years Experience</span>
+          <div class="stack-cell-body">
+            <span class="stack-name">{{ skill.name }}</span>
+            <span class="stack-cat">{{ skill.categoryLabel }}</span>
+          </div>
         </div>
-        <div class="highlight-card">
-          <span class="highlight-number">50+</span>
-          <span class="highlight-label">Projects Delivered</span>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-number">4</span>
-          <span class="highlight-label">Industries Served</span>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-number">100%</span>
-          <span class="highlight-label">Client Satisfaction</span>
-        </div>
-      </div> -->
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 .skills-section {
-  padding: 6rem 1.5rem;
-  position: relative;
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .skills-container {
-  max-width: 1200px;
-  margin: 0 auto;
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(16px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
 }
 
 .skills-container.visible {
@@ -278,297 +305,205 @@ const filteredSkills = computed(() => {
   transform: translateY(0);
 }
 
-/* Section Header */
-.section-header {
-  text-align: center;
-  margin-bottom: 3rem;
+/* Practice Areas */
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.section-label {
-  display: inline-block;
-  font-size: 0.875rem;
+@media (max-width: 960px) {
+  .practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .practice-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.practice-title {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.75rem;
-}
-
-.section-title {
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 800;
   color: var(--color-text);
-  margin-bottom: 1rem;
-  line-height: 1.2;
+  margin-bottom: 0.375rem;
 }
 
-.section-description {
-  font-size: 1.125rem;
-  color: var(--color-text-secondary);
-  max-width: 600px;
-  margin: 0 auto;
-  line-height: 1.6;
-}
-
-/* Radar Section */
-.radar-section {
-  margin-bottom: 3rem;
-}
-
-/* Section Separator */
-.section-separator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-
-.separator-line {
-  flex: 1;
-  max-width: 150px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-border),
-    var(--color-primary),
-    var(--color-border),
-    transparent
-  );
-}
-
-.separator-text {
+.practice-summary {
   font-size: 0.875rem;
-  font-weight: 600;
+  line-height: 1.6;
   color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
-/* Category Filter */
-.category-filter {
+/* Filter Bar */
+.filter-bar {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 3rem;
+  margin-bottom: 1.75rem;
 }
 
 .filter-btn {
-  padding: 0.625rem 1.25rem;
-  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   color: var(--color-text-secondary);
-  background: var(--color-bg-elevated);
+  background: transparent;
   border: 1px solid var(--color-border);
-  border-radius: 100px;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .filter-btn:hover {
   color: var(--color-text);
-  border-color: var(--color-primary);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-hover);
 }
 
 .filter-btn.active {
-  color: white;
-  background: var(--color-gradient);
-  border-color: transparent;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  color: var(--color-cta-text);
+  background: var(--color-cta-bg);
+  border-color: var(--color-cta-bg);
 }
 
-/* Skills Grid */
-.skills-grid {
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  opacity: 0.72;
+}
+
+/* Hairline Stack Matrix: 3 cols on desktop divides 21 items cleanly with zero orphan gaps */
+.stack-matrix {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 1rem;
-  margin-bottom: 4rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-elevated);
 }
 
-.skill-card {
+@media (max-width: 860px) {
+  .stack-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 460px) {
+  .stack-matrix {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stack-cell {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 1.25rem 1rem 1rem;
+  justify-content: space-between;
+  gap: 1.125rem;
+  padding: 1.125rem 1.25rem;
   background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-  animation: fadeInUp 0.4s ease backwards;
-  animation-delay: var(--delay);
-  text-align: center;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition-fast);
 }
 
-.skill-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-primary);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+.stack-cell:hover {
+  background: var(--color-bg-subtle);
 }
 
-.skill-card:hover .skill-icon-wrapper {
-  transform: scale(1.1);
-}
-
-.skill-icon-wrapper {
+.stack-cell-top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.stack-icon {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 32px;
+  height: 32px;
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.stack-icon i {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.stack-cell:hover .stack-icon {
+  color: var(--color-primary-text);
+}
+
+.tier-badge {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.tier-badge--core {
+  color: var(--color-primary-text);
+  background: var(--color-primary-soft);
+}
+
+.tier-badge--production {
+  color: var(--color-text-secondary);
   background: var(--color-bg-hover);
-  border-radius: 12px;
-  color: var(--color-primary);
-  transition: transform 0.3s ease;
 }
 
-.skill-icon-wrapper i {
-  font-size: 28px;
-  color: var(--color-primary);
+.tier-badge--working {
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
 }
 
-.skill-name {
-  font-size: 0.8125rem;
+.stack-cell-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stack-name {
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-text);
   line-height: 1.3;
 }
 
-/* Skill Level Bar */
-.skill-level-bar {
-  width: 100%;
-  height: 4px;
-  background: var(--color-bg-hover);
-  border-radius: 2px;
-  overflow: hidden;
-  margin-top: 0.25rem;
+.stack-cat {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
 }
 
-.skill-level-fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--color-primary), #06b6d4);
-  border-radius: 2px;
-  transition: width 0.6s ease-out;
-}
-
-.skill-card:hover .skill-level-fill {
-  filter: brightness(1.1);
-}
-
-/* Transition animations */
-.skill-enter-active {
-  transition: all 0.4s ease;
-}
-
-.skill-leave-active {
-  transition: all 0.3s ease;
-  position: absolute;
-}
-
-.skill-enter-from {
-  opacity: 0;
-  transform: scale(0.9) translateY(20px);
-}
-
-.skill-leave-to {
-  opacity: 0;
-  transform: scale(0.9);
-}
-
-/* Experience Highlights */
-.experience-highlights {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1.5rem;
-}
-
-.highlight-card {
-  text-align: center;
-  padding: 2rem 1.5rem;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-  transition: all 0.3s ease;
-}
-
-.highlight-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-primary);
-}
-
-.highlight-number {
-  display: block;
-  font-size: 3rem;
-  font-weight: 800;
-  background: var(--color-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-
-.highlight-label {
-  font-size: 0.9375rem;
-  color: var(--color-text-secondary);
-  font-weight: 500;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-  .skills-section {
-    padding: 4rem 1rem;
-  }
-
-  .skills-grid {
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 0.75rem;
-  }
-
-  .skill-card {
-    padding: 1rem 0.75rem;
-  }
-
-  .skill-icon-wrapper {
-    width: 40px;
-    height: 40px;
-  }
-
-  .skill-icon-wrapper i {
-    font-size: 24px;
-  }
-
-  .skill-name {
-    font-size: 0.75rem;
-  }
-
-  .skill-level-bar {
-    height: 3px;
-  }
-
-  .category-filter {
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    padding-bottom: 0.5rem;
-    -webkit-overflow-scrolling: touch;
+  .filter-bar {
+    gap: 0.4rem;
   }
 
   .filter-btn {
-    white-space: nowrap;
+    padding: 0.375rem 0.7rem;
+    font-size: 0.75rem;
   }
 }
 </style>

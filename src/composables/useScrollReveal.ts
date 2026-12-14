@@ -1,66 +1,57 @@
-import { ref, onMounted, onUnmounted, type Ref } from 'vue'
+import { ref, onMounted, onUnmounted, type Ref } from "vue";
 
-// Composable for scroll-based reveal animations using Intersection Observer
+// Composable for gentle one-time scroll reveals that respect reduced-motion
 export function useScrollReveal(options: IntersectionObserverInit = {}) {
-  const isVisible = ref(false)
-  const target: Ref<HTMLElement | null> = ref(null)
-  let observer: IntersectionObserver | null = null
+  const isVisible = ref(false);
+  const target: Ref<HTMLElement | null> = ref(null);
+  let observer: IntersectionObserver | null = null;
 
   const defaultOptions: IntersectionObserverInit = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px',
-    ...options
-  }
+    threshold: 0.05,
+    rootMargin: "0px 0px -24px 0px",
+    ...options,
+  };
 
   const setTarget = (el: HTMLElement | null) => {
-    target.value = el
-  }
+    target.value = el;
+  };
 
   onMounted(() => {
-    // Delay to allow template ref to be set
-    setTimeout(() => {
-      if (!target.value) return
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+      isVisible.value = true;
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      if (!target.value) {
+        isVisible.value = true;
+        return;
+      }
 
       observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
-            isVisible.value = true
-            // Once visible, stop observing (one-time reveal)
-            observer?.unobserve(entry.target)
+            isVisible.value = true;
+            observer?.unobserve(entry.target);
           }
-        })
-      }, defaultOptions)
+        }
+      }, defaultOptions);
 
-      observer.observe(target.value)
-    }, 0)
-  })
+      observer.observe(target.value);
+    });
+  });
 
   onUnmounted(() => {
-    observer?.disconnect()
-  })
+    observer?.disconnect();
+  });
 
   return {
     isVisible,
     target,
-    setTarget
-  }
-}
-
-// Hook for parallax scroll effect
-export function useParallax(speed: number = 0.5) {
-  const offset = ref(0)
-
-  const handleScroll = () => {
-    offset.value = window.scrollY * speed
-  }
-
-  onMounted(() => {
-    window.addEventListener('scroll', handleScroll, { passive: true })
-  })
-
-  onUnmounted(() => {
-    window.removeEventListener('scroll', handleScroll)
-  })
-
-  return { offset }
+    setTarget,
+  };
 }

@@ -1,39 +1,34 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
-import { useTheme } from './composables/useTheme'
+import { useTheme } from "./composables/useTheme";
 
-// Components
-import SpaceBackground from './components/common/SpaceBackground.vue'
-import Navigation from './components/common/Navigation.vue'
-import HeroSection from './components/sections/HeroSection.vue'
-import SkillsSection from './components/sections/SkillsSection.vue'
-import ProjectsSection from './components/sections/ProjectsSection.vue'
-import AboutSection from './components/sections/AboutSection.vue'
-import ContactSection from './components/sections/ContactSection.vue'
+import SpaceBackground from "./components/common/SpaceBackground.vue";
+import Navigation from "./components/common/Navigation.vue";
+import HeroSection from "./components/sections/HeroSection.vue";
+import ProjectsSection from "./components/sections/ProjectsSection.vue";
+import AboutSection from "./components/sections/AboutSection.vue";
+import SkillsSection from "./components/sections/SkillsSection.vue";
+import ContactSection from "./components/sections/ContactSection.vue";
 
-// Initialize theme on mount
-const { theme } = useTheme()
-
-onMounted(() => {
-  // Theme is initialized via the composable
-  console.log('Portfolio loaded with theme:', theme.value)
-})
+// Initialize persisted / system theme
+useTheme();
 </script>
 
 <template>
   <div class="app-wrapper">
-    <!-- Animated space/sky background -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
+
+    <!-- Subtle architectural grid backdrop -->
     <SpaceBackground />
 
-    <!-- Fixed navigation -->
+    <!-- Fixed editorial navigation -->
     <Navigation />
 
-    <!-- Main content -->
-    <main class="main-content">
+    <!-- Main content ordered for engineering credibility -->
+    <main id="main-content" class="main-content">
       <HeroSection />
-      <SkillsSection />
       <ProjectsSection />
       <AboutSection />
+      <SkillsSection />
       <ContactSection />
     </main>
   </div>

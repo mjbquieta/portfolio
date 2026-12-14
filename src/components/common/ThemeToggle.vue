@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { useTheme } from '../../composables/useTheme'
+import { useTheme } from "../../composables/useTheme";
 
-const { theme, toggleTheme } = useTheme()
+const { theme, toggleTheme } = useTheme();
 </script>
 
 <template>
   <button
+    type="button"
     class="theme-toggle"
     @click="toggleTheme"
-    :aria-label="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
+    :aria-label="
+      theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+    "
     :title="theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'"
   >
     <!-- Sun icon (shown in dark mode) -->
@@ -18,7 +21,10 @@ const { theme, toggleTheme } = useTheme()
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
     >
       <circle cx="12" cy="12" r="4" />
       <path d="M12 2v2" />
@@ -38,7 +44,10 @@ const { theme, toggleTheme } = useTheme()
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      stroke-width="2"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
     >
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
@@ -47,37 +56,30 @@ const { theme, toggleTheme } = useTheme()
 
 <style scoped>
 .theme-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
-  background: var(--color-bg-elevated);
+  background: transparent;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .theme-toggle:hover {
   background: var(--color-bg-hover);
-  border-color: var(--color-primary);
-  transform: scale(1.05);
-}
-
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
 }
 
 .toggle-icon {
-  width: 20px;
-  height: 20px;
-  color: var(--color-text);
-  transition: color 0.2s ease;
-}
-
-.theme-toggle:hover .toggle-icon {
-  color: var(--color-primary);
+  width: 18px;
+  height: 18px;
 }
 </style>

@@ -3,34 +3,57 @@ import { useScrollReveal } from "../../composables/useScrollReveal";
 
 const { isVisible, setTarget } = useScrollReveal();
 
+const principles = [
+  {
+    num: "01",
+    title: "Maintainable Engineering",
+    detail: "Clear architecture, strict typing, and tests that age well.",
+  },
+  {
+    num: "02",
+    title: "Security by Default",
+    detail: "DevSecOps habits built for HIPAA and regulated banking data.",
+  },
+  {
+    num: "03",
+    title: "Cloud-Native Operations",
+    detail: "Zero-downtime migrations, CI/CD, and multi-cloud AWS & GCP.",
+  },
+  {
+    num: "04",
+    title: "Web & Mobile Delivery",
+    detail: "Consistent user experience across Nuxt, React, and React Native.",
+  },
+];
+
 const timeline = [
   {
     period: "2023 - Present",
     role: "Full Stack Developer / DevSecOps",
     company: "HealthcareGPS Inc.",
     description:
-      "Building AI-powered healthcare platforms integrating LLMs and vector databases (Pinecone) for intelligent health plan recommendations. Implementing RAG pipelines, prompt engineering, and ensuring HIPAA-compliant AI solutions with NestJS and PostgreSQL.",
+      "Building AI-powered healthcare platforms integrating LLMs and Pinecone vector databases for health plan recommendations. Implementing RAG pipelines, prompt engineering, and HIPAA-compliant backend services with NestJS and PostgreSQL.",
   },
   {
     period: "2023 - 2024",
     role: "Full Stack Developer / AWS Cloud Engineer",
     company: "YourWayHome LLC",
     description:
-      "Architected cloud solutions on AWS, implemented CI/CD pipelines, and migrated legacy applications with zero downtime.",
+      "Architected cloud infrastructure on AWS, automated CI/CD delivery pipelines, and led zero-downtime migrations of legacy production applications.",
   },
   {
     period: "2016 - 2023",
     role: "Software Engineer / Senior DevOps",
     company: "Vauldex Technologies Inc.",
     description:
-      "Led full-stack development using Scala, Java, VueJS, and implemented serverless architecture across AWS and GCP.",
+      "Led full-stack product engineering across Scala, Java, and Vue.js while designing serverless and containerized architectures spanning AWS and Google Cloud.",
   },
   {
     period: "2014 - 2016",
     role: "PHP Developer",
     company: "IXBASE",
     description:
-      "Developed accounting and payroll solutions for cooperative banking with secure RESTful API integrations.",
+      "Built accounting and payroll platforms for cooperative banking institutions with secure RESTful API integrations.",
   },
 ];
 </script>
@@ -41,194 +64,101 @@ const timeline = [
     class="about-section"
     :ref="(el) => setTarget(el as HTMLElement)"
   >
-    <div class="about-container" :class="{ visible: isVisible }">
-      <div class="about-grid">
-        <!-- About Content -->
-        <div class="about-content">
-          <span class="section-label">About Me</span>
-          <h2 class="section-title">
-            Passionate About Building Smart Solutions
+    <div class="container about-container" :class="{ visible: isVisible }">
+      <!-- Section Header -->
+      <header class="editorial-header">
+        <div class="editorial-index">
+          <span class="editorial-index-num">02</span>
+          <span>Background</span>
+        </div>
+        <div>
+          <h2 class="editorial-heading">
+            Eleven years across <em>regulated industries</em> &amp; modern stacks
           </h2>
+          <p class="editorial-lead">
+            Based in Cebu City, Philippines. Partnering with teams to build
+            software where reliability, security, and clarity matter.
+          </p>
+        </div>
+      </header>
 
-          <div class="about-text">
+      <div class="about-grid">
+        <!-- Biography & Principles -->
+        <div class="about-bio-col">
+          <div class="about-prose">
             <p>
-              I'm Michael John, a senior full-stack software engineer based in
-              <strong>Cebu City, Philippines</strong>. With over
-              <strong>11 years</strong> of experience, I've had the opportunity
-              to build systems that matter - from healthcare platforms that help
-              people find the right coverage, to banking solutions that handle
-              sensitive transactions securely.
+              I'm Michael John, a senior full-stack software engineer with over
+              <strong>11 years of production experience</strong>. Much of my
+              career has centered on systems with real stakes: healthcare
+              platforms helping people choose coverage, and banking tools
+              handling sensitive financial workflows.
             </p>
 
             <p>
-              My journey started with PHP and has evolved through Java, Scala,
-              and now modern TypeScript/JavaScript ecosystems. I also build
-              cross-platform mobile applications using
-              <strong>React Native</strong>. I believe in writing code that's
-              not just functional, but maintainable, secure, and scalable.
+              My engineering path started in PHP and matured through Java,
+              Scala, and modern TypeScript ecosystems across web and
+              <strong>React Native</strong> mobile applications. I care deeply
+              about writing software that stays readable, secure, and operable
+              long after the initial launch.
             </p>
 
             <p>
-              Currently, I'm deeply involved in implementing
-              <strong>AI and LLM solutions</strong>
-              for healthcare applications - building RAG pipelines, working with
-              vector databases, and creating intelligent systems that help
-              people navigate complex health decisions. I'm passionate about
-              DevSecOps practices, cloud technologies, and building systems that
-              developers love to work with.
+              Today, my focus is on <strong>AI and LLM systems</strong> for
+              healthcare, building retrieval-augmented generation (RAG)
+              pipelines, vector search with Pinecone, and DevSecOps practices
+              that keep cloud deployments predictable and compliant.
             </p>
           </div>
 
-          <!-- Personal traits/values -->
-          <div class="about-traits">
-            <div class="trait">
-              <span class="trait-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-              </span>
-              <div class="trait-info">
-                <strong>Quality-Focused</strong>
-                <span>Clean code, thorough testing</span>
-              </div>
-            </div>
-            <div class="trait">
-              <span class="trait-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </span>
-              <div class="trait-info">
-                <strong>Security-Minded</strong>
-                <span>DevSecOps advocate</span>
-              </div>
-            </div>
-            <div class="trait">
-              <span class="trait-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <circle cx="12" cy="12" r="10" />
-                  <line x1="2" y1="12" x2="22" y2="12" />
-                  <path
-                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-                  />
-                </svg>
-              </span>
-              <div class="trait-info">
-                <strong>Cloud-Native</strong>
-                <span>AWS & GCP expert</span>
-              </div>
-            </div>
-            <div class="trait">
-              <span class="trait-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                >
-                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
-                  <line x1="12" y1="18" x2="12.01" y2="18" />
-                </svg>
-              </span>
-              <div class="trait-info">
-                <strong>Mobile Developer</strong>
-                <span>React Native apps</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Section Separator (visible on mobile) -->
-        <div class="section-separator mobile-only">
-          <span class="separator-line"></span>
-        </div>
-
-        <!-- Experience Timeline -->
-        <div class="about-timeline">
-          <h3 class="timeline-title">Experience Journey</h3>
-
-          <div class="timeline">
+          <div class="principles-grid" aria-label="Engineering principles">
             <div
-              v-for="(item, index) in timeline"
-              :key="index"
-              class="timeline-item"
-              :style="{ '--delay': `${index * 0.15}s` }"
+              v-for="item in principles"
+              :key="item.num"
+              class="principle-card"
             >
-              <div class="timeline-marker">
-                <span class="marker-dot"></span>
-                <span
-                  class="marker-line"
-                  v-if="index < timeline.length - 1"
-                ></span>
-              </div>
-
-              <div class="timeline-content">
-                <span class="timeline-period">{{ item.period }}</span>
-                <h4 class="timeline-role">{{ item.role }}</h4>
-                <span class="timeline-company">{{ item.company }}</span>
-                <p class="timeline-description">{{ item.description }}</p>
-              </div>
+              <span class="principle-num">{{ item.num }}</span>
+              <h3 class="principle-title">{{ item.title }}</h3>
+              <p class="principle-detail">{{ item.detail }}</p>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Section Separator -->
-      <div class="section-separator full-width">
-        <span class="separator-line"></span>
-      </div>
+        <!-- Career Ledger -->
+        <div class="about-ledger-col">
+          <h3 class="ledger-heading">Experience</h3>
 
-      <!-- Education -->
-      <!-- <div class="education-section">
-        <h3 class="education-title">Education</h3>
-        <div class="education-card">
-          <div class="education-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
-              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            </svg>
-          </div>
-          <div class="education-info">
-            <h4>Bachelor of Science in Information Technology</h4>
-            <span class="education-school">University of Cebu</span>
-            <span class="education-year">2009 - 2014</span>
-          </div>
+          <ol class="experience-list">
+            <li
+              v-for="item in timeline"
+              :key="`${item.company}-${item.period}`"
+              class="experience-row"
+            >
+              <div class="experience-top">
+                <span class="experience-period">{{ item.period }}</span>
+                <span class="experience-company">{{ item.company }}</span>
+              </div>
+              <h4 class="experience-role">{{ item.role }}</h4>
+              <p class="experience-desc">{{ item.description }}</p>
+            </li>
+          </ol>
         </div>
-      </div> -->
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
 .about-section {
-  padding: 6rem 1.5rem;
-  position: relative;
+  padding: var(--section-py) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .about-container {
-  max-width: 1200px;
-  margin: 0 auto;
   opacity: 0;
-  transform: translateY(40px);
+  transform: translateY(16px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
 }
 
 .about-container.visible {
@@ -238,9 +168,9 @@ const timeline = [
 
 .about-grid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 4rem;
-  margin-bottom: 4rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  align-items: start;
 }
 
 @media (max-width: 900px) {
@@ -250,319 +180,133 @@ const timeline = [
   }
 }
 
-/* Section Separator */
-.section-separator {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 0;
-}
-
-.separator-line {
-  display: block;
-  width: 100%;
-  max-width: 200px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--color-border),
-    var(--color-primary),
-    var(--color-border),
-    transparent
-  );
-}
-
-.mobile-only {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .mobile-only {
-    display: flex;
-  }
-}
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-.full-width .separator-line {
-  max-width: 400px;
-}
-
-/* Section Label & Title */
-.section-label {
-  display: inline-block;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  margin-bottom: 0.75rem;
-}
-
-.section-title {
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-  line-height: 1.2;
-}
-
-/* About Text */
-.about-text {
-  margin-bottom: 2rem;
-}
-
-.about-text p {
-  font-size: 1.0625rem;
-  line-height: 1.8;
-  color: var(--color-text-secondary);
-  margin-bottom: 1rem;
-}
-
-.about-text p:last-child {
-  margin-bottom: 0;
-}
-
-.about-text strong {
-  color: var(--color-text);
-  font-weight: 600;
-}
-
-/* Traits */
-.about-traits {
+/* Biography */
+.about-prose {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.125rem;
+  margin-bottom: 2.25rem;
 }
 
-.trait {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 16px;
-  transition: all 0.3s ease;
-}
-
-.trait:hover {
-  border-color: var(--color-primary);
-  transform: translateX(4px);
-}
-
-.trait-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  background: var(--color-bg-hover);
-  border-radius: 12px;
-  color: var(--color-primary);
-  flex-shrink: 0;
-}
-
-.trait-icon svg {
-  width: 22px;
-  height: 22px;
-}
-
-.trait-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.125rem;
-}
-
-.trait-info strong {
-  font-size: 0.9375rem;
-  color: var(--color-text);
-}
-
-.trait-info span {
-  font-size: 0.8125rem;
+.about-prose p {
+  font-size: 1rem;
+  line-height: 1.75;
   color: var(--color-text-secondary);
 }
 
-/* Timeline */
-.about-timeline {
-  position: relative;
-}
-
-.timeline-title {
-  font-size: 1.25rem;
-  font-weight: 700;
+.about-prose strong {
   color: var(--color-text);
-  margin-bottom: 2rem;
+  font-weight: 500;
 }
 
-.timeline {
-  position: relative;
-}
-
-.timeline-item {
-  display: flex;
-  gap: 1.5rem;
-  padding-bottom: 2rem;
-  animation: fadeInUp 0.5s ease backwards;
-  animation-delay: var(--delay);
-}
-
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-marker {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.marker-dot {
-  width: 14px;
-  height: 14px;
-  background: var(--color-gradient);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 4px var(--color-bg),
-    0 0 0 6px var(--color-primary);
-}
-
-.marker-line {
-  width: 2px;
-  flex-grow: 1;
+/* Hairline Principles Grid */
+.principles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
   background: var(--color-border);
-  margin-top: 0.5rem;
-}
-
-.timeline-content {
-  padding-bottom: 0.5rem;
-}
-
-.timeline-period {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-primary);
-  margin-bottom: 0.5rem;
-}
-
-.timeline-role {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.25rem;
-}
-
-.timeline-company {
-  display: block;
-  font-size: 0.9375rem;
-  color: var(--color-text-secondary);
-  font-weight: 500;
-  margin-bottom: 0.75rem;
-}
-
-.timeline-description {
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--color-text-secondary);
-}
-
-/* Education */
-.education-section {
-  text-align: center;
-}
-
-.education-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 1.5rem;
-}
-
-.education-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem 2rem;
-  background: var(--color-bg-elevated);
   border: 1px solid var(--color-border);
-  border-radius: 20px;
-  text-align: left;
-  transition: all 0.3s ease;
+  border-radius: var(--radius-md);
+  overflow: hidden;
 }
 
-.education-card:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-4px);
+@media (max-width: 520px) {
+  .principles-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.education-icon {
+.principle-card {
+  padding: 1.25rem;
+  background: var(--color-bg-elevated);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  background: var(--color-bg-hover);
-  border-radius: 14px;
-  color: var(--color-primary);
-  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.375rem;
 }
 
-.education-icon svg {
-  width: 28px;
-  height: 28px;
+.principle-num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-primary-text);
+  letter-spacing: 0.06em;
 }
 
-.education-info {
+.principle-title {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.principle-detail {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+/* Experience Ledger */
+.ledger-heading {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.experience-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
 }
 
-.education-info h4 {
-  font-size: 1.0625rem;
-  font-weight: 700;
-  color: var(--color-text);
-  margin-bottom: 0.25rem;
+.experience-row {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
-.education-school {
-  font-size: 0.9375rem;
-  color: var(--color-text-secondary);
+.experience-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.experience-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.experience-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-text);
 }
 
-.education-year {
-  font-size: 0.8125rem;
+.experience-company {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.experience-role {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+  line-height: 1.35;
+}
+
+.experience-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
   color: var(--color-text-secondary);
-  margin-top: 0.25rem;
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .about-section {
-    padding: 4rem 1rem;
-  }
-
-  .education-card {
-    flex-direction: column;
-    text-align: center;
-    padding: 1.5rem;
-  }
 }
 </style>

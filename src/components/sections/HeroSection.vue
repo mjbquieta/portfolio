@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import SocialIcons from "../icons/SocialIcons.vue";
 
 const isLoaded = ref(false);
 const showEmailDropdown = ref(false);
+const copiedEmail = ref<string | null>(null);
+const emailMenuRef = ref<HTMLElement | null>(null);
 
 const socialLinks = [
   { name: "GitHub", icon: "github", url: "https://github.com/mjbquieta" },
@@ -15,8 +17,26 @@ const socialLinks = [
 ];
 
 const emailOptions = [
-  { label: "Professional", email: "info@michaelquieta.com" },
+  { label: "Work", email: "info@michaelquieta.com" },
   { label: "Personal", email: "mjbquieta@gmail.com" },
+];
+
+const heroFacts = [
+  {
+    label: "Experience",
+    value: "11+ Years",
+    detail: "Shipping production software since 2014",
+  },
+  {
+    label: "Domains",
+    value: "Healthcare, Banking & AI",
+    detail: "HIPAA-aware RAG pipelines & financial systems",
+  },
+  {
+    label: "Core Craft",
+    value: "Full-Stack, Mobile & Cloud",
+    detail: "TypeScript, Vue, React Native, NestJS, AWS/GCP",
+  },
 ];
 
 const toggleEmailDropdown = () => {
@@ -27,6 +47,36 @@ const closeEmailDropdown = () => {
   showEmailDropdown.value = false;
 };
 
+const copyEmail = async (email: string) => {
+  try {
+    await navigator.clipboard.writeText(email);
+    copiedEmail.value = email;
+    setTimeout(() => {
+      if (copiedEmail.value === email) {
+        copiedEmail.value = null;
+      }
+    }, 1800);
+  } catch {
+    window.location.href = `mailto:${email}`;
+  }
+};
+
+const handleDocumentClick = (event: MouseEvent) => {
+  if (
+    showEmailDropdown.value &&
+    emailMenuRef.value &&
+    !emailMenuRef.value.contains(event.target as Node)
+  ) {
+    closeEmailDropdown();
+  }
+};
+
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === "Escape" && showEmailDropdown.value) {
+    closeEmailDropdown();
+  }
+};
+
 const scrollToSection = (href: string) => {
   const element = document.querySelector(href);
   if (element) {
@@ -35,165 +85,209 @@ const scrollToSection = (href: string) => {
 };
 
 onMounted(() => {
-  // Trigger entrance animation
-  setTimeout(() => {
+  requestAnimationFrame(() => {
     isLoaded.value = true;
-  }, 100);
+  });
+  document.addEventListener("click", handleDocumentClick);
+  document.addEventListener("keydown", handleKeydown);
+});
+
+onUnmounted(() => {
+  document.removeEventListener("click", handleDocumentClick);
+  document.removeEventListener("keydown", handleKeydown);
 });
 </script>
 
 <template>
   <section id="hero" class="hero-section">
-    <div class="hero-container" :class="{ loaded: isLoaded }">
-      <!-- Profile illustration -->
-      <div class="hero-illustration">
-        <div class="profile-wrapper">
-          <img
-            src="/images/profile.png"
-            alt="Michael John Quieta - Cartoon Profile"
-            class="profile-image"
-          />
-          <!-- Glow effect behind profile -->
-          <div class="profile-glow"></div>
-        </div>
-      </div>
+    <div class="container hero-container" :class="{ loaded: isLoaded }">
+      <div class="hero-grid">
+        <!-- Editorial Copy Column -->
+        <div class="hero-copy">
+          <p class="hero-kicker">
+            <span class="kicker-location">Cebu City, Philippines</span>
+            <span class="kicker-sep" aria-hidden="true">·</span>
+            <span>Senior Full-Stack &amp; Cloud Engineer</span>
+          </p>
 
-      <!-- Hero content -->
-      <div class="hero-content">
-        <!-- <div class="hero-badge">
-          <span class="badge-dot"></span>
-          Available for work
-        </div> -->
+          <h1 class="hero-title">
+            Michael John Quieta
+          </h1>
 
-        <h1 class="hero-title">
-          <span class="greeting">Hi, I'm</span>
-          <span class="name">Michael John Quieta</span>
-        </h1>
+          <p class="hero-headline-sub">
+            Designing and engineering resilient <em>web, mobile, and AI-powered systems</em> built for long-term scale.
+          </p>
 
-        <h2 class="hero-subtitle">
-          <span class="typed-text">Fullstack &amp; Mobile Developer</span>
-          <span class="cursor">|</span>
-          <span class="typed-text secondary">Cloud Engineer</span>
-        </h2>
+          <p class="hero-description">
+            Over 11 years delivering full-stack software across
+            <strong>healthcare</strong>, <strong>banking</strong>, and
+            <strong>modern SaaS</strong>, spanning React Native mobile apps,
+            NestJS backends, HIPAA-compliant LLM workflows, and AWS/GCP
+            infrastructure.
+          </p>
 
-        <p class="hero-description">
-          Senior full-stack and mobile engineer with 11+ years building scalable
-          systems across <strong>healthcare</strong>, <strong>banking</strong>,
-          and <strong>AI platforms</strong>. Turning complex problems into
-          elegant solutions.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="hero-cta">
-          <button class="btn btn-primary" @click="scrollToSection('#projects')">
-            <span>View Projects</span>
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-            >
-              <path d="M5 12h14M12 5l7 7-7 7" />
-            </svg>
-          </button>
-          <button
-            class="btn btn-secondary"
-            @click="scrollToSection('#contact')"
-          >
-            <span>Get in Touch</span>
-          </button>
-        </div>
-
-        <!-- Social links -->
-        <div class="hero-social">
-          <a
-            v-for="link in socialLinks"
-            :key="link.name"
-            :href="link.url"
-            :aria-label="link.name"
-            class="social-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <SocialIcons :icon="link.icon" :size="22" />
-          </a>
-
-          <!-- Email dropdown -->
-          <div
-            class="email-dropdown-container"
-            @mouseleave="closeEmailDropdown"
-          >
+          <!-- Primary & Secondary Actions -->
+          <div class="hero-cta">
             <button
-              class="social-link email-trigger"
-              @click="toggleEmailDropdown"
-              aria-label="Email options"
+              type="button"
+              class="btn btn-primary"
+              @click="scrollToSection('#projects')"
             >
-              <SocialIcons icon="email" :size="22" />
-            </button>
-            <div class="email-dropdown" :class="{ visible: showEmailDropdown }">
-              <a
-                v-for="option in emailOptions"
-                :key="option.email"
-                :href="`mailto:${option.email}`"
-                class="email-option"
-                @click="closeEmailDropdown"
+              <span>Selected Work</span>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
               >
-                <span class="email-label">{{ option.label }}</span>
-                <span class="email-address">{{ option.email }}</span>
-              </a>
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-secondary"
+              @click="scrollToSection('#contact')"
+            >
+              <span>Get in Touch</span>
+            </button>
+          </div>
+
+          <!-- Direct Channels -->
+          <div class="hero-links">
+            <a
+              v-for="link in socialLinks"
+              :key="link.name"
+              :href="link.url"
+              class="channel-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <SocialIcons :icon="link.icon" :size="16" />
+              <span>{{ link.name }}</span>
+            </a>
+
+            <!-- Accessible Email Popover -->
+            <div ref="emailMenuRef" class="email-menu">
+              <button
+                type="button"
+                class="channel-link"
+                :aria-expanded="showEmailDropdown"
+                aria-controls="hero-email-popover"
+                @click="toggleEmailDropdown"
+              >
+                <SocialIcons icon="email" :size="16" />
+                <span>Email</span>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  class="chevron"
+                  :class="{ open: showEmailDropdown }"
+                  aria-hidden="true"
+                >
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </button>
+
+              <div
+                v-if="showEmailDropdown"
+                id="hero-email-popover"
+                class="email-popover"
+                role="region"
+                aria-label="Email addresses"
+              >
+                <div
+                  v-for="option in emailOptions"
+                  :key="option.email"
+                  class="email-row"
+                >
+                  <a
+                    :href="`mailto:${option.email}`"
+                    class="email-link"
+                    @click="closeEmailDropdown"
+                  >
+                    <span class="email-label">{{ option.label }}</span>
+                    <span class="email-address">{{ option.email }}</span>
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    @click="copyEmail(option.email)"
+                    :aria-label="`Copy ${option.email}`"
+                  >
+                    {{ copiedEmail === option.email ? "Copied" : "Copy" }}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <!-- Scroll indicator -->
-    <div class="scroll-indicator" @click="scrollToSection('#skills')">
-      <span class="scroll-text">Scroll to explore</span>
-      <div class="scroll-arrow">
-        <svg
-          width="24"
-          height="24"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-        >
-          <path d="M12 5v14M5 12l7 7 7-7" />
-        </svg>
+        <!-- Editorial Portrait Card -->
+        <aside class="hero-portrait-col" aria-label="Profile overview">
+          <figure class="portrait-frame">
+            <div class="portrait-media">
+              <img
+                src="/images/profile.png"
+                alt="Illustrated portrait of Michael John Quieta"
+                class="portrait-image"
+                width="440"
+                height="440"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <div class="caption-item">
+                <span class="caption-key">Current Role</span>
+                <span class="caption-val">HealthcareGPS Inc.</span>
+              </div>
+              <div class="caption-item caption-item--right">
+                <span class="caption-key">Focus</span>
+                <span class="caption-val">Full-Stack · DevSecOps</span>
+              </div>
+            </figcaption>
+          </figure>
+        </aside>
       </div>
+
+      <!-- Architectural Summary Ledger -->
+      <dl class="hero-ledger">
+        <div
+          v-for="fact in heroFacts"
+          :key="fact.label"
+          class="ledger-item"
+        >
+          <dt class="ledger-label">{{ fact.label }}</dt>
+          <dd class="ledger-value">{{ fact.value }}</dd>
+          <dd class="ledger-detail">{{ fact.detail }}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 </template>
 
 <style scoped>
 .hero-section {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 6rem 2rem 2rem;
-  position: relative;
-  overflow: hidden;
+  padding: calc(var(--header-height) + clamp(3rem, 6vw, 5.5rem)) 0
+    clamp(3.5rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .hero-container {
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4rem;
-  align-items: center;
-  justify-content: center;
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(14px);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
+    opacity var(--transition-slow),
+    transform var(--transition-slow);
 }
 
 .hero-container.loaded {
@@ -201,425 +295,388 @@ onMounted(() => {
   transform: translateY(0);
 }
 
-@media (max-width: 900px) {
-  .hero-container {
-    grid-template-columns: 1fr;
-    text-align: center;
-    gap: 2rem;
-  }
-}
-
-/* Profile Illustration */
-.hero-illustration {
-  display: flex;
-  justify-content: center;
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: clamp(2.5rem, 5vw, 4.5rem);
   align-items: center;
-  order: 2;
 }
 
 @media (max-width: 900px) {
-  .hero-illustration {
-    order: 1;
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 }
 
-.profile-wrapper {
-  position: relative;
-  width: 280px;
-  height: 280px;
-}
-
-.profile-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-  animation: float 6s ease-in-out infinite;
-  filter: drop-shadow(0 10px 40px rgba(37, 99, 180, 0.3));
-  border: 4px solid var(--color-border);
-  transition:
-    border-color 0.3s ease,
-    filter 0.3s ease;
-}
-
-.profile-image:hover {
-  border-color: var(--color-primary);
-  filter: drop-shadow(0 15px 50px rgba(37, 99, 180, 0.4));
-}
-
-.profile-glow {
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(
-    circle,
-    var(--color-primary-glow) 0%,
-    transparent 70%
-  );
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.5;
-  z-index: -1;
-}
-
-/* Floating animation for profile */
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-15px);
-  }
-}
-
-/* Hero Content */
-.hero-content {
-  order: 1;
-}
-
-@media (max-width: 900px) {
-  .hero-content {
-    order: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-.hero-badge {
+/* Kicker */
+.hero-kicker {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 100px;
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  color: var(--color-text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
   margin-bottom: 1.5rem;
-  animation: fadeInUp 0.6s ease 0.2s backwards;
 }
 
-.badge-dot {
-  width: 8px;
-  height: 8px;
-  background: #22c55e;
-  border-radius: 50%;
-  animation: pulse 2s ease-in-out infinite;
+.kicker-location {
+  color: var(--color-primary-text);
 }
 
-@keyframes pulse {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
+.kicker-sep {
+  color: var(--color-border-strong);
+}
+
+@media (max-width: 520px) {
+  .hero-kicker {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
   }
-  50% {
-    opacity: 0.5;
-    transform: scale(1.2);
+
+  .kicker-sep {
+    display: none;
   }
 }
 
+/* Display Title */
 .hero-title {
-  margin-bottom: 1rem;
-  animation: fadeInUp 0.6s ease 0.3s backwards;
-}
-
-.greeting {
-  display: block;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--color-text-secondary);
-  margin-bottom: 0.25rem;
-}
-
-.name {
-  display: block;
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 800;
-  background: var(--color-gradient);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.1;
-}
-
-.hero-subtitle {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5.8vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
   color: var(--color-text);
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-  flex-wrap: wrap;
-  animation: fadeInUp 0.6s ease 0.4s backwards;
+  margin-bottom: 1.25rem;
 }
 
-@media (max-width: 900px) {
-  .hero-subtitle {
-    justify-content: center;
-  }
-}
-
-.cursor {
-  animation: blink 1s step-end infinite;
-  color: var(--color-primary);
-  margin: 0 0.25rem;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-.secondary {
+.hero-headline-sub {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
   color: var(--color-text-secondary);
+  max-width: 38ch;
+  margin-bottom: 1.25rem;
+}
+
+.hero-headline-sub em {
+  font-style: italic;
+  color: var(--color-text);
 }
 
 .hero-description {
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--color-text-secondary);
-  max-width: 500px;
+  max-width: 54ch;
   margin-bottom: 2rem;
-  animation: fadeInUp 0.6s ease 0.5s backwards;
 }
 
 .hero-description strong {
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: 500;
 }
 
 /* CTA Buttons */
 .hero-cta {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-bottom: 2rem;
-  animation: fadeInUp 0.6s ease 0.6s backwards;
-}
-
-@media (max-width: 480px) {
-  .hero-cta {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-cta .btn {
-    width: 100%;
-    justify-content: center;
-  }
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.5rem;
-  font-size: 1rem;
-  font-weight: 600;
-  border-radius: 12px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
+  min-height: 44px;
+  padding: 0.75rem 1.375rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
 }
 
 .btn-primary {
-  background: var(--color-gradient);
-  color: white;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+  background: var(--color-cta-bg);
+  color: var(--color-cta-text);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.45);
+  background: var(--color-cta-bg-hover);
 }
 
 .btn-primary svg {
-  transition: transform 0.2s ease;
+  transition: transform var(--transition-fast);
 }
 
 .btn-primary:hover svg {
-  transform: translateX(4px);
+  transform: translateX(3px);
 }
 
 .btn-secondary {
-  background: var(--color-bg-elevated);
+  background: transparent;
   color: var(--color-text);
-  border: 1px solid var(--color-border);
+  border-color: var(--color-border-strong);
 }
 
 .btn-secondary:hover {
   background: var(--color-bg-hover);
-  border-color: var(--color-primary);
+  border-color: var(--color-text-muted);
 }
 
-/* Social Links */
-.hero-social {
-  display: flex;
-  gap: 0.75rem;
-  animation: fadeInUp 0.6s ease 0.7s backwards;
+@media (max-width: 480px) {
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
 }
 
-.social-link {
+/* Channel Links */
+.hero-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
+  gap: 0.5rem 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.channel-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  background: transparent;
+  border: none;
+  padding: 0.25rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-text-secondary);
-  background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  transition: all 0.2s ease;
+  transition: color var(--transition-fast);
 }
 
-.social-link:hover {
-  color: var(--color-primary);
-  border-color: var(--color-primary);
-  transform: translateY(-2px);
+.channel-link:hover {
+  color: var(--color-text);
 }
 
-/* Email Dropdown */
-.email-dropdown-container {
+.chevron {
+  transition: transform var(--transition-fast);
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Email Popover */
+.email-menu {
   position: relative;
 }
 
-.email-trigger {
-  cursor: pointer;
-}
-
-.email-dropdown {
+.email-popover {
   position: absolute;
-  bottom: calc(100% + 0.5rem);
-  left: 50%;
-  transform: translateX(-50%);
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 280px;
+  max-width: calc(100vw - 2.5rem);
   background: var(--color-bg-elevated);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  padding: 0.5rem;
-  min-width: 220px;
-  opacity: 0;
-  visibility: hidden;
-  transition: all 0.2s ease;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  z-index: 10;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  padding: 0.375rem;
+  box-shadow: var(--shadow-popover);
+  z-index: 30;
 }
 
-.email-dropdown.visible {
-  opacity: 1;
-  visibility: visible;
+@media (max-width: 520px) {
+  .email-popover {
+    left: auto;
+    right: 0;
+    min-width: 0;
+    width: min(280px, calc(100vw - 2.5rem));
+  }
 }
 
-.email-option {
+.email-row {
   display: flex;
-  flex-direction: column;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  text-decoration: none;
-  transition: background 0.2s ease;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
 }
 
-.email-option:hover {
+.email-row:hover {
   background: var(--color-bg-hover);
 }
 
+.email-link {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .email-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 0.125rem;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
 }
 
 .email-address {
   font-size: 0.875rem;
   color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Scroll Indicator */
-.scroll-indicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  cursor: pointer;
-  opacity: 0.6;
-  transition: opacity 0.2s ease;
-  animation: fadeIn 1s ease 1s backwards;
-}
-
-.scroll-indicator:hover {
-  opacity: 1;
-}
-
-.scroll-text {
-  font-size: 0.75rem;
+.copy-btn {
+  flex-shrink: 0;
+  padding: 0.3rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 500;
   color: var(--color-text-secondary);
-  letter-spacing: 0.05em;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.copy-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+
+/* Portrait Frame */
+.hero-portrait-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 900px) {
+  .hero-portrait-col {
+    justify-content: flex-start;
+  }
+}
+
+.portrait-frame {
+  width: 100%;
+  max-width: 360px;
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-subtle);
+}
+
+.portrait-media {
+  aspect-ratio: 1 / 1;
+  background: #143662;
+  overflow: hidden;
+}
+
+.portrait-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portrait-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.875rem 1rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-elevated);
+}
+
+.caption-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.caption-item--right {
+  text-align: right;
+}
+
+.caption-key {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
-.scroll-arrow {
-  animation: bounce 2s ease-in-out infinite;
-  color: var(--color-text-secondary);
+.caption-val {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text);
 }
 
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(8px);
-  }
+/* Summary Ledger */
+.hero-ledger {
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
 }
 
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 0.6;
-  }
-}
-
-/* Responsive */
 @media (max-width: 768px) {
-  .hero-section {
-    padding: 5rem 1rem 2rem;
+  .hero-ledger {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
   }
+}
 
-  .profile-wrapper {
-    width: 220px;
-    height: 220px;
-  }
+.ledger-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
 
-  .scroll-indicator {
-    display: none;
-  }
+.ledger-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ledger-value {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--color-text);
+}
+
+.ledger-detail {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
 }
 </style>
