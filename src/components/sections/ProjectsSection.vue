@@ -23,8 +23,39 @@ const { isVisible, setTarget } = useScrollReveal();
 
 const projects: PortfolioProject[] = [
   {
-    id: "prospera",
+    id: "bodily",
     index: "01",
+    title: "Bodily",
+    domainLabel: "bodily.michaelquieta.com",
+    category: "Nutrition & Fitness · Web App",
+    description:
+      "A nutrition planner and macro ledger built for dieting and bodybuilding. Calculates daily calorie and macro targets, projects target weight across custom check-in intervals, and generates realistic whole-food baskets from an admin-managed nutrifacts catalog.",
+    technologies: [
+      "TypeScript",
+      "Next.js 15",
+      "React 19",
+      "Tailwind CSS",
+      "Drizzle ORM",
+      "PostgreSQL",
+      "Zod",
+      "Vercel",
+    ],
+    image: "/images/bodily.png",
+    imageAlt: "Bodily nutrition planner and macro ledger web application",
+    highlights: [
+      "TDEE & Macro Calculator: Supports Mifflin-St Jeor and Katch-McArdle (body fat %) with metric/imperial toggles and cut, maintain, or bulk presets.",
+      "Flexible Check-in Projections: Adjust daily protein, carbs, and fats to project target weight across weekly, bi-weekly, monthly, or custom intervals.",
+      "Whole-Food Basket Solver: Scales everyday foods with realistic portion bounds, natural units, measurement labels (uncooked, cooked, dry), and instant swaps.",
+      "Local-First Experience: Profiles, macro adjustments, and predicted vs. actual check-in logs stay instant and private in the browser with no signup required.",
+      "Nutrifacts Admin Console: Password-protected catalog manager supporting portion bounds, weighing states, and bulk CSV imports.",
+    ],
+    liveUrl: "https://bodily.michaelquieta.com",
+    playStoreUrl: null,
+    githubUrl: null,
+  },
+  {
+    id: "prospera",
+    index: "02",
     title: "Prospera",
     domainLabel: "prospera.michaelquieta.com",
     category: "Personal Finance · Web App",
@@ -44,7 +75,7 @@ const projects: PortfolioProject[] = [
   },
   {
     id: "rallyup",
-    index: "02",
+    index: "03",
     title: "RallyUp",
     domainLabel: "rallyup.michaelquieta.com",
     category: "Sports Operations · Web & Mobile",
@@ -76,7 +107,7 @@ const projects: PortfolioProject[] = [
   },
   {
     id: "timely",
-    index: "03",
+    index: "04",
     title: "Timely",
     domainLabel: "timelyph.com",
     category: "Workforce SaaS · Web, Mobile & Biometrics",
